@@ -18,7 +18,7 @@ export default {
             modalDemo.hide()
         }, setTitle() {
             if (this.events.length == 1) {
-                console.log(this.events[0].name)
+                // console.log(this.events[0].name)
                 // this.modalTitle = this.events[0].name
                 return this.events[0].name
             } else if (this.events.length > 1) {
@@ -74,12 +74,13 @@ export default {
   height: 16px;
   width: 100%;
   z-index: 100;
+  -webkit-print-color-adjust: exact;
 }
 
 .day-number {
   z-index: 200;
   position: relative;
-  font-size: 12px;
+  font-size: 14px;
   pointer-events: none;
 }
 

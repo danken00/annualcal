@@ -1,5 +1,5 @@
 <template>
-    <table>
+    <table class="calendar-table">
         <thead>
         <tr>
             <th class="monthName"></th>
@@ -10,6 +10,7 @@
             <th class="dayNumber text-center">F</th>
             <th class="dayNumber text-center">S</th>
             <th class="dayNumber text-center">S</th>
+            <th class="dayNumber text-center"></th>
         </tr>
         <tr v-for="(week, index) in weeks" :key="index">
             <th :class="getWeekBorders(week)" class="monthName">
@@ -21,6 +22,13 @@
                     <DayCell :events="getDayEvents(day, events)" :day="day"></DayCell>
                 </td>
             </template>
+            <td class="event-name">
+                <template v-for="event in getWeekEvents(week.weekData, events) ">
+                  {{
+                    event.name
+                    }}
+                </template>
+            </td>
         </tr>
         </thead>
     </table>
@@ -33,6 +41,9 @@ import DayCell from './DayCell.vue'
 const isBetween = require('dayjs/plugin/isBetween');
 dayjs.extend(isBetween)
 
+const colour = '#a7bed3';
+const sprintColour = '#D4A7CB';
+
 export default {
     name: 'HelloWorld',
     components: {
@@ -41,53 +52,190 @@ export default {
     data() {
         return {
             weeks: {},
-            events: [{
+            events: [
+              {
                 'id': 1,
-                'name': 'Chamonix',
+                'name': 'Today',
                 'location': 'Private Garden Le Praz',
-                'startDate': dayjs('2023-07-02'),
-                'endDate': dayjs('2023-07-07'),
-                'colour': '#a7bed3'
-            }, {
-                'id': 2,
-                'name': 'Italy - Genoa',
-                'location': 'The Seven Residence',
-                'startDate': dayjs('2023-07-07'),
-                'endDate': dayjs('2023-07-10'),
-                'colour': '#c6e2e9'
-            }, {
-                'id': 3,
-                'name': 'Italy - Lake Como',
-                'location': 'Residence Diaz',
-                'startDate': dayjs('2023-07-10'),
-                'endDate': dayjs('2023-07-12'),
-                'colour': '#f1ffc4'
-            }, {
-                'id': 4,
-                'name': 'Italy - Milan',
-                'location': 'Idea Hotel AIRPORT',
-                'startDate': dayjs('2023-07-12'),
-                'endDate': dayjs('2023-07-13'),
-                'colour': '#ffcaaf'
-            }, {
-                'id': 5,
-                'name': 'Hungary - Budapest',
-                'location': 'Hilto Garden Inn',
-                'startDate': dayjs('2023-07-13'),
-                'endDate': dayjs('2023-07-16'),
-                'colour': '#dab894'
-            }, {
-                'id': 6,
-                'name': 'Hungary - Budapest',
-                'location': 'Dormero',
-                'startDate': dayjs('2023-07-20'),
-                'endDate': dayjs('2023-07-21'),
-                'colour': '#ffc6ff'
-            }]
+                'startDate': dayjs('2026-05-13'),
+                'endDate': dayjs('2026-05-13'),
+                'colour': sprintColour
+              },
+                {
+                'id': 1,
+                'name': 'Hungary/France',
+                'location': 'Private Garden Le Praz',
+                'startDate': dayjs('2026-06-20'),
+                'endDate': dayjs('2026-07-13'),
+                'colour': colour
+            }
+            // , {
+            //     'id': 2,
+            //     'name': 'China 🏎️',
+            //     'location': 'The Seven Residence',
+            //     'startDate': dayjs('2026-03-13'),
+            //     'endDate': dayjs('2026-03-15'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 3,
+            //     'name': 'Japan',
+            //     'location': 'Residence Diaz',
+            //     'startDate': dayjs('2026-03-27'),
+            //     'endDate': dayjs('2026-03-29'),
+            //     'colour': colour
+            // }, {
+            //     'id': 4,
+            //     'name': 'Bahrain',
+            //     'location': 'Idea Hotel AIRPORT',
+            //     'startDate': dayjs('2026-04-10'),
+            //     'endDate': dayjs('2026-04-12'),
+            //     'colour': colour
+            // }, {
+            //     'id': 5,
+            //     'name': 'Saudi Arabia',
+            //     'location': 'Hilto Garden Inn',
+            //     'startDate': dayjs('2026-04-17'),
+            //     'endDate': dayjs('2026-04-19'),
+            //     'colour': colour
+            // }, {
+            //     'id': 6,
+            //     'name': 'United States (Miami) 🏎️',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-05-01'),
+            //     'endDate': dayjs('2026-05-03'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 7,
+            //     'name': 'Canada',
+            //     'location': 'Dormero 🏎️',
+            //     'startDate': dayjs('2026-05-22'),
+            //     'endDate': dayjs('2026-05-24'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 8,
+            //     'name': 'Monaco',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-06-05'),
+            //     'endDate': dayjs('2026-06-07'),
+            //     'colour': colour
+            // }, {
+            //     'id': 9,
+            //     'name': 'Spain (Barcelona)',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-06-12'),
+            //     'endDate': dayjs('2026-06-14'),
+            //     'colour': colour
+            // }, {
+            //     'id': 10,
+            //     'name': 'Austria',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-06-26'),
+            //     'endDate': dayjs('2026-06-28'),
+            //     'colour': colour
+            // }, {
+            //     'id': 11,
+            //     'name': 'Silverstone 🏎️',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-07-03'),
+            //     'endDate': dayjs('2026-07-05'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 12,
+            //     'name': 'Belgium',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-07-17'),
+            //     'endDate': dayjs('2026-07-19'),
+            //     'colour': colour
+            // }, {
+            //     'id': 13,
+            //     'name': 'Hungary',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-07-24'),
+            //     'endDate': dayjs('2026-07-26'),
+            //     'colour': colour
+            // }, {
+            //     'id': 14,
+            //     'name': 'Netherlands 🏎️',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-08-21'),
+            //     'endDate': dayjs('2026-08-23'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 15,
+            //     'name': 'Italy',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-09-04'),
+            //     'endDate': dayjs('2026-09-06'),
+            //     'colour': colour
+            // }, {
+            //     'id': 16,
+            //     'name': 'Spain',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-09-11'),
+            //     'endDate': dayjs('2026-09-13'),
+            //     'colour': colour
+            // }, {
+            //     'id': 17,
+            //     'name': 'Azerbaijan',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-09-24'),
+            //     'endDate': dayjs('2026-09-26'),
+            //     'colour': colour
+            // }, {
+            //     'id': 18,
+            //     'name': 'Sinagpore 🏎️',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-10-09'),
+            //     'endDate': dayjs('2026-10-11'),
+            //     'colour': sprintColour
+            // }, {
+            //     'id': 19,
+            //     'name': 'United States (Austin)',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-10-23'),
+            //     'endDate': dayjs('2026-10-25'),
+            //     'colour': colour
+            // }, {
+            //     'id': 20,
+            //     'name': 'Mexico',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-10-30'),
+            //     'endDate': dayjs('2026-11-01'),
+            //     'colour': colour
+            // }, {
+            //     'id': 21,
+            //     'name': 'Brazil',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-11-06'),
+            //     'endDate': dayjs('2026-11-08'),
+            //     'colour': colour
+            // }, {
+            //     'id': 22,
+            //     'name': 'United States (Las Vegas)',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-11-19'),
+            //     'endDate': dayjs('2026-11-21'),
+            //     'colour': colour
+            // }, {
+            //     'id': 23,
+            //     'name': 'Qatar',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-11-27'),
+            //     'endDate': dayjs('2026-11-29'),
+            //     'colour': colour
+            // }, {
+            //     'id': 24,
+            //     'name': 'Abu Dhabi',
+            //     'location': 'Dormero',
+            //     'startDate': dayjs('2026-12-04'),
+            //     'endDate': dayjs('2026-12-06'),
+            //     'colour': colour
+            // }
+            ]
         }
     },
     created() {
-        this.generateCalendar()
+        this.generateCalendar(2026)
     },
     methods: {
         getWeekBorders(week) {
@@ -112,6 +260,21 @@ export default {
 
             return eventsForDay;
         },
+        getWeekEvents(weekData, events) {
+            const firstDayOfWeek = weekData[0].dateObject;
+            const lastDayOfWeek = weekData[weekData.length - 1].dateObject;
+            const eventsForWeek = [];
+
+            events.forEach((calendarEvent) => {
+                const startDateThisWeek = calendarEvent.startDate.isBetween(firstDayOfWeek, lastDayOfWeek, 'day', '[]');
+                const endDateThisWeek = calendarEvent.endDate.isBetween(firstDayOfWeek, lastDayOfWeek, 'day', '[]');
+                if (startDateThisWeek || endDateThisWeek) {
+                    eventsForWeek.push(calendarEvent);
+                }
+            });
+
+            return eventsForWeek;
+        },
         generateCalendar(year) {
             let targetYear = year != null ? year : dayjs().year()
             let currentDay = dayjs(targetYear + '-01-01')
@@ -120,6 +283,26 @@ export default {
             let currentWeek = []
             let weekCounter = 1;
             let firstFullWeekOfMonth = false;
+            let firstDayOfTheYear = currentDay.day();
+
+            if (firstDayOfTheYear === 0) {
+                firstDayOfTheYear = 7;
+            }
+
+            if (firstDayOfTheYear > 1) {
+                let iPlaceholderDayCounter = firstDayOfTheYear;
+
+                while (iPlaceholderDayCounter > 1) {
+                    const placeholderDay = currentDay.subtract(iPlaceholderDayCounter - 1, 'day');
+
+                    let dayObject = {
+                        'dateObject': placeholderDay, 'monthDayNumber': currentDay.format('D')
+                    }
+
+                    currentWeek.push(dayObject)
+                    iPlaceholderDayCounter = iPlaceholderDayCounter - 1;
+                }
+            }
 
             while (currentDay <= lastDayOfYear) {
                 let dayObject = {
@@ -182,7 +365,7 @@ table {
   td {
     position: relative;
     font-size: 0.9rem;
-    padding: 5px 4px;
+    padding: 3px 2px;
   }
 }
 
@@ -204,5 +387,15 @@ table {
     border-start-end-radius: 15px;
     border-end-end-radius: 15px;
   }
+}
+
+.event-name {
+  width: 300px;
+  text-align: left;
+  padding-left: 20px;
+}
+
+.calendar-table {
+    margin: auto;
 }
 </style>
